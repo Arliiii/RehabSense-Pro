@@ -1,0 +1,4 @@
+# Development / testing dependencies (installs the runtime dependencies too)
+-r requirements.txt
+pytest==9.2.0
+httpx2==2.18.0

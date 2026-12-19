@@ -1,0 +1,13 @@
+# RehabSense Pro - runtime dependencies (complete system)
+# Exact versions = the set that was tested. All provide Windows wheels for
+# Python 3.12 and 3.13 (64-bit), so nothing has to be compiled.
+fastapi==0.165.2
+uvicorn[standard]==0.55.0
+numpy==2.5.5
+scipy==1.18.1
+pyserial==3.5
+# PDF reports (Phase 10). pillow and fonttools are fpdf2 dependencies, pinned
+# here so every install gets the tested versions.
+fpdf2==2.9.0
+pillow==13.0.0
+fonttools==4.69.1

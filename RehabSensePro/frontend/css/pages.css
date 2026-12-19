@@ -1,0 +1,131 @@
+/* =========================================================================
+   RehabSense Pro - multi-page dashboard (Phases 4-11)
+   Page switching, analysis cards, 3D view, charts, sessions, hardware.
+   ========================================================================= */
+
+/* ------------------------------ pages ------------------------------ */
+.page { display: none; flex-direction: column; gap: 20px; }
+.page.active { display: flex; animation: page-in 0.18s ease-out; }
+@keyframes page-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+.nav-icon { width: 18px; text-align: center; color: var(--text-faint); font-size: 0.95rem; }
+.nav-item.active .nav-icon { color: var(--accent); }
+.nav-item:hover { background: rgba(34, 211, 238, 0.06); color: var(--text); }
+.nav-section:first-child { margin-top: 0; }
+
+/* ------------------------------ stat cards ------------------------------ */
+.stat { position: relative; overflow: hidden; }
+.stat.accent-cyan::before, .stat.accent-blue::before, .stat.accent-green::before, .stat.accent-amber::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+}
+.stat.accent-cyan::before { background: var(--accent); }
+.stat.accent-blue::before { background: var(--accent-2); }
+.stat.accent-green::before { background: var(--ok); }
+.stat.accent-amber::before { background: var(--warn); }
+.small-stat .stat-value { font-size: 1.45rem; }
+.warn-text { color: var(--warn) !important; }
+
+/* ------------------------------ plots and charts ------------------------------ */
+.plot.tall { height: 210px; }
+.chart-box { position: relative; height: 300px; }
+.chart-box.short { height: 200px; }
+.grid.tight { gap: 14px; }
+.gauge { display: block; width: 100%; height: 190px; }
+
+/* ------------------------------ 3D hand ------------------------------ */
+.hand-view { position: relative; width: 100%; border-radius: var(--radius-sm); overflow: hidden;
+    background: radial-gradient(ellipse at 50% 30%, #14284a 0%, #0b1528 60%, #070d1a 100%);
+    border: 1px solid var(--border); cursor: grab; }
+.hand-view:active { cursor: grabbing; }
+.hand-view.small { height: 220px; }
+.hand-view.large { height: 520px; }
+.hand-view canvas { display: block; width: 100% !important; height: 100% !important; }
+.big-readout { display: flex; flex-direction: column; gap: 10px; margin: 6px 0 14px; }
+.big-readout div { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: var(--radius-sm);
+    background: rgba(7, 13, 26, 0.45); border: 1px solid var(--border); }
+.big-readout span { font-size: 0.72rem; color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.6px; }
+.big-readout b { font-family: var(--font-mono); font-size: 1.35rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+
+/* ------------------------------ info and helper cards ------------------------------ */
+.info-card p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.55; margin: 6px 0; }
+.info-card b { color: var(--text); }
+.info-card pre, .probe pre { background: var(--bg-input); border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 10px 12px; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text); overflow-x: auto; white-space: pre-wrap; }
+code { font-family: var(--font-mono); font-size: 0.85em; color: var(--accent); background: rgba(34, 211, 238, 0.08);
+    padding: 1px 5px; border-radius: 4px; }
+ul.plain { margin: 6px 0; padding-left: 18px; color: var(--text-muted); font-size: 0.86rem; line-height: 1.6; }
+ol.steps { margin: 0; padding-left: 20px; color: var(--text); font-size: 0.9rem; line-height: 1.6; }
+
+.checklist { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
+.checklist a { display: flex; gap: 8px; align-items: center; color: var(--text-muted); font-size: 0.86rem;
+    padding: 4px 6px; border-radius: 6px; }
+.checklist a:hover { background: rgba(34, 211, 238, 0.06); }
+.checklist a span { width: 16px; color: var(--text-faint); }
+.checklist a.ok { color: var(--text); }
+.checklist a.ok span { color: var(--ok); }
+
+/* ------------------------------ forms ------------------------------ */
+.field.inline { flex-direction: row; align-items: center; gap: 8px; }
+.field.inline select, .field.inline input { min-width: 140px; }
+.field-row.three { grid-template-columns: 2fr 1.4fr 1.2fr; }
+.button-row.three { grid-template-columns: 1fr 1fr 1fr; }
+.button-row.single { grid-template-columns: 1fr; }
+.inline-form { display: flex; gap: 14px; flex-wrap: wrap; }
+a.btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; color: var(--text); }
+.btn.block { display: flex; margin-top: 10px; }
+.btn-primary { color: #fff; }
+
+/* ------------------------------ tags and states ------------------------------ */
+.tag-ok { color: var(--ok); border-color: rgba(52, 211, 153, 0.45); }
+.tag-error { color: var(--error); border-color: rgba(248, 113, 113, 0.45); }
+.tag-rec { color: var(--error); border-color: rgba(248, 113, 113, 0.45); }
+.tag-flex { color: var(--accent); border-color: rgba(34, 211, 238, 0.4); }
+.tag-ext { color: #93c5fd; border-color: rgba(59, 130, 246, 0.5); }
+.ok { color: var(--ok); }
+.error { color: var(--error); }
+.event-log li.ok { color: var(--ok); }
+.event-log li.rep { color: var(--text); }
+.data-table tbody tr.selected { background: var(--accent-soft); }
+.data-table tbody tr[data-id] { cursor: pointer; }
+.data-table td.actions { display: table-cell; }
+.data-table td.actions .btn { margin-left: 4px; }
+.card-head .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.badge-rec { display: inline-flex; align-items: center; gap: 6px; color: #fecaca; border-color: rgba(248, 113, 113, 0.55);
+    background: rgba(248, 113, 113, 0.12); font-weight: 700; letter-spacing: 0.5px; }
+.badge-rec i { width: 8px; height: 8px; border-radius: 50%; background: var(--error); animation: pulse 1s ease-in-out infinite; }
+
+.progress-bar.amber { background: linear-gradient(90deg, #d97706, #fbbf24); }
+
+/* ------------------------------ grip meter ------------------------------ */
+.grip-meter { position: relative; height: 34px; border-radius: var(--radius-sm); background: var(--bg-input);
+    border: 1px solid var(--border); overflow: hidden; margin: 6px 0 12px; }
+.grip-meter-fill { height: 100%; width: 0; background: linear-gradient(90deg, #92400e, #fbbf24); transition: width 0.12s linear; }
+.grip-meter span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono); font-weight: 700; color: var(--text); }
+
+/* ------------------------------ session details ------------------------------ */
+.mini-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 10px 0; }
+.mini-card { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: var(--radius-sm);
+    background: rgba(7, 13, 26, 0.45); border: 1px solid var(--border); }
+.mini-card span { font-size: 0.7rem; color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.5px; }
+.mini-card b { font-size: 1.1rem; color: var(--text); font-variant-numeric: tabular-nums; }
+.mini-card small { font-size: 0.72rem; color: var(--text-faint); min-height: 1em; }
+#sd-body { color: var(--text); }
+
+/* ------------------------------ hardware probe ------------------------------ */
+.probe { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px; background: rgba(7, 13, 26, 0.4); }
+.probe-verdict { font-weight: 700; margin-bottom: 8px; }
+.probe-verdict.ok { color: var(--ok); }
+.probe-verdict.warn { color: var(--warn); }
+.probe-verdict.error { color: var(--error); }
+
+@media (max-width: 1200px) {
+    .mini-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .field-row.three { grid-template-columns: 1fr; }
+}
+
+/* Hardware page: USB / WiFi selector */
+#hw-transport, #hw-wifi-mode { margin: 10px 0 14px; }
+#hw-serial .card-head h3 { margin: 0; font-size: 0.95rem; }
+#hw-network code { color: var(--accent); }

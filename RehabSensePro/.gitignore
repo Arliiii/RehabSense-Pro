@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environment
+.venv/
+
+# Runtime data (database, recordings, generated reports)
+data/
+
+# Editors / OS
+.vscode/
+*.log
+Thumbs.db
+.DS_Store

@@ -1,0 +1,64 @@
+/* =========================================================================
+   RehabSense Pro - Theme
+   Colour tokens and base typography. Every other stylesheet uses these
+   variables, so the whole look can be adjusted from this one file.
+   ========================================================================= */
+:root {
+    /* Backgrounds (dark navy) */
+    --bg-app:        #070d1a;
+    --bg-sidebar:    #0a1324;
+    --bg-card:       #0f1b33;
+    --bg-card-hover: #13213d;
+    --bg-input:      #0b1528;
+
+    /* Borders */
+    --border:        #1c2c4a;
+    --border-strong: #2a3f66;
+
+    /* Text */
+    --text:          #e6edf7;
+    --text-muted:    #8a9bb8;
+    --text-faint:    #5b6b88;
+
+    /* Accents (blue / cyan) */
+    --accent:        #22d3ee;   /* cyan */
+    --accent-2:      #3b82f6;   /* blue */
+    --accent-soft:   rgba(34, 211, 238, 0.12);
+
+    /* Status */
+    --ok:            #34d399;
+    --warn:          #fbbf24;
+    --error:         #f87171;
+    --sim:           #a78bfa;   /* simulated-data label */
+
+    --radius:        14px;
+    --radius-sm:     8px;
+    --shadow:        0 8px 24px rgba(0, 0, 0, 0.35);
+    --font:          "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    --font-mono:     "Cascadia Code", Consolas, "Courier New", monospace;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    height: 100%;
+    background: var(--bg-app);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: 0.2px; }
+h1 { font-size: 1.55rem; }
+h2 { font-size: 1.05rem; margin-bottom: 14px; }
+
+a { color: var(--accent); text-decoration: none; }
+code { font-family: var(--font-mono); color: var(--accent); }
+
+.muted { color: var(--text-muted); }
+.small { font-size: 0.8rem; font-weight: 400; }

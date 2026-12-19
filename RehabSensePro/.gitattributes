@@ -1,0 +1,5 @@
+# Keep Windows batch files with CRLF line endings (required by cmd.exe)
+*.bat text eol=crlf
+*.cmd text eol=crlf
+# Everything else: normalise to LF in the repository
+* text=auto
